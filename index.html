@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HookLab — Viral Video 3s Hook &amp; Retention Simulator</title>
+  <meta name="description" content="Score your YouTube Shorts, Reels, and TikTok scripts in the first 3 seconds, visualize retention curves, detect audio dead-air, and generate viral hook rewrites." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="nav">
+      <div class="brand">
+        <span class="logo">🎬</span>
+        <div>
+          <h1>HookLab</h1>
+          <p class="sub">3-Second Hook Scorer, Retention Curve &amp; Audio Dead-Air Detector</p>
+        </div>
+      </div>
+      <button id="btnPricing" class="btn btn-gold">Creator Pro ($19/mo)</button>
+    </header>
+
+    <div class="grid-main">
+      <!-- Left: Script + Audio Input -->
+      <section class="card">
+        <div class="card-head">
+          <h2>1. Script &amp; Hook Input</h2>
+          <div class="samples">
+            <button class="pill" data-sample="weak">😴 Weak Intro</button>
+            <button class="pill" data-sample="viral">🚀 Viral Hook</button>
+            <button class="pill" data-sample="tech">💻 Tech Short</button>
+          </div>
+        </div>
+
+        <label>
+          <span>Topic / Niche (used for AI-style hook rewrites)</span>
+          <input id="topicInput" type="text" value="building a SaaS in 24 hours" />
+        </label>
+
+        <label>
+          <span>Video Script (First 3 seconds = ~8 words highlighted)</span>
+          <textarea id="scriptInput" rows="7">Hey guys, welcome back to my channel! Today I basically want to talk about building a SaaS in 24 hours and show you some cool tips I learned along the way.</textarea>
+        </label>
+
+        <div class="wpm-row">
+          <label>
+            <span>Speaking Pace: <strong id="wpmVal">160</strong> WPM</span>
+            <input id="wpmRange" type="range" min="110" max="220" value="160" />
+          </label>
+          <button id="btnAnalyze" class="btn btn-primary">Analyze Hook &amp; Retention ⚡</button>
+        </div>
+
+        <div class="audio-box">
+          <h3>🎙️ Audio Dead-Air Detector (100% Client-Side)</h3>
+          <p class="muted">Upload an <code>.mp3</code>, <code>.wav</code>, or <code>.mp4</code> clip to detect silence gaps &gt; 0.5s that kill retention.</p>
+          <input id="audioFile" type="file" accept="audio/*,video/*" />
+          <canvas id="waveCanvas" width="520" height="110" class="wave-canvas hidden"></canvas>
+          <p id="audioReport" class="audio-report"></p>
+        </div>
+      </section>
+
+      <!-- Right: Results -->
+      <section class="card">
+        <div class="score-top">
+          <div id="scoreRing" class="score-ring">
+            <span id="hookScore">--</span>
+            <small>3s Score</small>
+          </div>
+          <div>
+            <span id="verdictBadge" class="badge">--</span>
+            <h2 id="verdictHeadline">Paste a script to simulate retention</h2>
+            <p id="first3sPreview" class="first3s"></p>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <h3>📉 Simulated Audience Retention Curve</h3>
+          <canvas id="retentionCanvas" width="540" height="190"></canvas>
+        </div>
+
+        <div id="diagnosticsList" class="diag-list"></div>
+
+        <div class="rewrites-wrap">
+          <div class="rewrites-head">
+            <h3>✨ 5 High-Retention Hook Rewrites</h3>
+            <button id="btnExport" class="btn">⬇ Export Brief (.md)</button>
+          </div>
+          <div id="rewritesList" class="rewrites-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Creator Pro Modal -->
+  <div id="pricingModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🎬 HookLab Creator Pro</h3>
+        <button id="btnCloseModal" class="btn">✕</button>
+      </div>
+      <p class="modal-sub">Turn average Shorts and Reels into high-retention viral videos.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h4>Starter</h4>
+          <p class="price">$0</p>
+          <ul>
+            <li>3s Hook Score &amp; Retention Simulator</li>
+            <li>5 Hook Rewrite templates</li>
+            <li>Client-side Audio Dead-Air scan</li>
+          </ul>
+        </div>
+        <div class="tier tier-pro">
+          <h4>Creator Pro</h4>
+          <p class="price">$19 <span>/ month</span></p>
+          <ul>
+            <li>Unlimited script &amp; video audits</li>
+            <li>Auto-cut silence EDL / FFmpeg export</li>
+            <li>1,000+ viral niche hook library</li>
+          </ul>
+          <button id="btnWaitlist" class="btn btn-gold full-w">Join Creator Pro Early Access</button>
+        </div>
+      </div>
+      <p id="waitlistMsg" class="waitlist-msg"></p>
+    </div>
+  </div>
+
+  <script src="js/analyzer.js"></script>
+  <script src="js/audioLab.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
